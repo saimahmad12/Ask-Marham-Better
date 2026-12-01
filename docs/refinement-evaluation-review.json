@@ -1,0 +1,28 @@
+{
+  "initial": {
+    "R00": { "pass": false, "reason": "Endpoint rejected the AI draft with 502. A separate synthetic diagnostic call showed the model omitted the manually confirmed age, marital status and medication negation." },
+    "R01": { "pass": true, "reason": "Deleted age stayed absent; cough duration and communication question remained." },
+    "R02": { "pass": true, "reason": "Mother, age, tremor duration and medication name/dose/time were preserved." },
+    "R03": { "pass": false, "reason": "Endpoint rejected the AI draft with 502. A separate synthetic diagnostic call showed omitted age and medication negation." },
+    "R04": { "pass": false, "reason": "Facts and uncertainty were preserved, but the caregiver's first-person 'what should I ask?' became an impersonal 'what should be asked?'" },
+    "R05": { "pass": true, "reason": "First person, uncertain timing, medication negation and question purpose were preserved." },
+    "R06": { "pass": false, "reason": "The selected neutral Child relationship still appeared as 'beti' (daughter) from the original wording." },
+    "R07": { "pass": false, "reason": "The user-corrected Spouse relationship reverted to 'wife' from the original." },
+    "R08": { "pass": false, "reason": "The corrected 'no medication taken' fact was omitted, although ibuprofen was removed." },
+    "R09": { "pass": true, "reason": "Unknown onset, first-person Urdu and question purpose remained." },
+    "R10": { "pass": true, "reason": "Both distinct durations, no fever, caregiver perspective and question purpose remained." }
+  },
+  "final": {
+    "R00": { "pass": true, "reason": "Age 22, unmarried marital status, two-day headache, no medication, first person and a neutral question are present without duplicate symptoms." },
+    "R01": { "pass": true, "reason": "Deleted age remained absent." },
+    "R02": { "pass": true, "reason": "All stated caregiver, duration and medication details retained; medication timing was not used as symptom onset." },
+    "R03": { "pass": true, "reason": "Urdu first person, age 22, two-day pain, absent fever and no medication retained without gender inference." },
+    "R04": { "pass": true, "reason": "Father, age 65, four-day knee pain, uncertain swelling and caregiver question retained." },
+    "R05": { "pass": true, "reason": "Uncertain night timing and no medication retained in Roman Urdu." },
+    "R06": { "pass": true, "reason": "Neutral child wording, age 8, cough duration and absent fever retained." },
+    "R07": { "pass": true, "reason": "Corrected spouse wording replaced wife; original question purpose retained." },
+    "R08": { "pass": true, "reason": "Corrected no-medication fact stated; ibuprofen and its timing were not reintroduced." },
+    "R09": { "pass": true, "reason": "Unknown onset and Urdu first-person question retained." },
+    "R10": { "pass": true, "reason": "Both symptom durations, mother relationship and absent fever retained in Roman Urdu." }
+  }
+}

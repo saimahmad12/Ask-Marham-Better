@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+*.key
+credentials.json
+.npm-cache/
+.evaluation-*.jsonl
 
 # vercel
 .vercel

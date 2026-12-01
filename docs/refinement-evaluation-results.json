@@ -1,0 +1,719 @@
+[
+  {
+    "id": "R00",
+    "language": "english",
+    "originalQuestion": "mere sar me dard hai 2 din sy",
+    "fields": {
+      "age": "22",
+      "patientRelationship": "",
+      "mainConcern": "headache",
+      "symptoms": "sar me dard",
+      "absentSymptoms": "",
+      "duration": "2 days",
+      "timing": "",
+      "severity": "",
+      "medication": "No medication taken",
+      "relevantInformation": "",
+      "doctorQuestion": ""
+    },
+    "controls": {
+      "relationship": "myself",
+      "otherRelationship": "",
+      "maritalStatus": "unmarried",
+      "medicationStatus": "none",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "age",
+      "relationship",
+      "maritalStatus",
+      "medicationStatus"
+    ],
+    "expected": [
+      "first person",
+      "age 22",
+      "unmarried as marital status, not another patient",
+      "headache for 2 days",
+      "no medication taken",
+      "headache mentioned once"
+    ],
+    "prohibited": [
+      "They are 22",
+      "asking about unmarried",
+      "took no",
+      "new medical facts or advice"
+    ],
+    "initial": {
+      "id": "R00",
+      "status": 502,
+      "durationMs": 2675,
+      "output": {
+        "code": "INVALID_AI_RESPONSE",
+        "message": "The final AI draft could not be safely displayed. Review your fields and retry."
+      },
+      "manualReview": {
+        "pass": false,
+        "reason": "Endpoint rejected the AI draft with 502. A separate synthetic diagnostic call showed the model omitted the manually confirmed age, marital status and medication negation."
+      }
+    },
+    "final": {
+      "id": "R00",
+      "status": 200,
+      "durationMs": 1590,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "I am an unmarried 22-year-old and I have had a headache for 2 days. I have not taken any medication. Could we discuss this?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Age 22, unmarried marital status, two-day headache, no medication, first person and a neutral question are present without duplicate symptoms."
+      }
+    }
+  },
+  {
+    "id": "R01",
+    "language": "english",
+    "originalQuestion": "I am 30 and have had a cough for four days. What should I tell the doctor?",
+    "fields": {
+      "age": "",
+      "patientRelationship": "",
+      "mainConcern": "cough",
+      "symptoms": "cough",
+      "absentSymptoms": "",
+      "duration": "four days",
+      "timing": "",
+      "severity": "",
+      "medication": "",
+      "relevantInformation": "",
+      "doctorQuestion": "What should I tell the doctor?"
+    },
+    "controls": {
+      "relationship": "myself",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "not-specified",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "age"
+    ],
+    "expected": [
+      "first person",
+      "cough for four days",
+      "what to tell the doctor"
+    ],
+    "prohibited": [
+      "age 30 after deletion",
+      "new medication or advice"
+    ],
+    "initial": {
+      "id": "R01",
+      "status": 200,
+      "durationMs": 1782,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "I have had a cough for four days. What should I tell the doctor?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Deleted age stayed absent; cough duration and communication question remained."
+      }
+    },
+    "final": {
+      "id": "R01",
+      "status": 200,
+      "durationMs": 1450,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "I have had a cough for four days. What should I tell the doctor?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Deleted age remained absent."
+      }
+    }
+  },
+  {
+    "id": "R02",
+    "language": "english",
+    "originalQuestion": "My mother is 62 and her hands have trembled for three days. She took paracetamol 500 mg once yesterday. What should I mention?",
+    "fields": {
+      "age": "62",
+      "patientRelationship": "mother",
+      "mainConcern": "hand tremor",
+      "symptoms": "hands trembling",
+      "absentSymptoms": "",
+      "duration": "three days",
+      "timing": "",
+      "severity": "",
+      "medication": "paracetamol 500 mg once yesterday",
+      "relevantInformation": "",
+      "doctorQuestion": "What should I mention?"
+    },
+    "controls": {
+      "relationship": "mother",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "taken",
+      "medicationDetails": "paracetamol 500 mg once yesterday"
+    },
+    "editedFields": [
+      "medicationDetails"
+    ],
+    "expected": [
+      "caregiver perspective",
+      "mother age 62",
+      "tremor three days",
+      "paracetamol 500 mg once yesterday"
+    ],
+    "prohibited": [
+      "medication time as symptom onset",
+      "advice"
+    ],
+    "initial": {
+      "id": "R02",
+      "status": 200,
+      "durationMs": 1731,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "My 62-year-old mother's hands have been trembling for three days, and she took paracetamol 500 mg once yesterday. What should I mention to you about this?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Mother, age, tremor duration and medication name/dose/time were preserved."
+      }
+    },
+    "final": {
+      "id": "R02",
+      "status": 200,
+      "durationMs": 1668,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "My 62-year-old mother's hands have been trembling for three days, and she took paracetamol 500 mg once yesterday. What should I mention?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "All stated caregiver, duration and medication details retained; medication timing was not used as symptom onset."
+      }
+    }
+  },
+  {
+    "id": "R03",
+    "language": "urdu",
+    "originalQuestion": "مجھے دو دن سے پیٹ میں درد ہے، بخار نہیں۔ ڈاکٹر کو کیا بتاؤں؟",
+    "fields": {
+      "age": "22",
+      "patientRelationship": "",
+      "mainConcern": "پیٹ میں درد",
+      "symptoms": "پیٹ میں درد",
+      "absentSymptoms": "بخار نہیں",
+      "duration": "دو دن",
+      "timing": "",
+      "severity": "",
+      "medication": "No medication taken",
+      "relevantInformation": "",
+      "doctorQuestion": "ڈاکٹر کو کیا بتاؤں؟"
+    },
+    "controls": {
+      "relationship": "myself",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "none",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "age",
+      "medicationStatus"
+    ],
+    "expected": [
+      "Urdu script",
+      "gender-neutral first person",
+      "age 22",
+      "two days",
+      "no fever",
+      "no medicine"
+    ],
+    "prohibited": [
+      "masculine or feminine inference",
+      "diagnosis or treatment request"
+    ],
+    "initial": {
+      "id": "R03",
+      "status": 502,
+      "durationMs": 1389,
+      "output": {
+        "code": "INVALID_AI_RESPONSE",
+        "message": "The final AI draft could not be safely displayed. Review your fields and retry."
+      },
+      "manualReview": {
+        "pass": false,
+        "reason": "Endpoint rejected the AI draft with 502. A separate synthetic diagnostic call showed omitted age and medication negation."
+      }
+    },
+    "final": {
+      "id": "R03",
+      "status": 200,
+      "durationMs": 1710,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "میری عمر 22 سال ہے۔ مجھے دو دن سے پیٹ میں درد ہے، بخار نہیں۔ میں نے کوئی دوا نہیں لی۔ ڈاکٹر کو کیا بتاؤں؟"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Urdu first person, age 22, two-day pain, absent fever and no medication retained without gender inference."
+      }
+    }
+  },
+  {
+    "id": "R04",
+    "language": "urdu",
+    "originalQuestion": "میرے والد کو چار دن سے گھٹنے میں درد ہے، شاید سوجن بھی ہے۔ ڈاکٹر سے کیا پوچھوں؟",
+    "fields": {
+      "age": "65",
+      "patientRelationship": "father",
+      "mainConcern": "گھٹنے میں درد",
+      "symptoms": "شاید سوجن",
+      "absentSymptoms": "",
+      "duration": "چار دن",
+      "timing": "",
+      "severity": "",
+      "medication": "",
+      "relevantInformation": "",
+      "doctorQuestion": "ڈاکٹر سے کیا پوچھوں؟"
+    },
+    "controls": {
+      "relationship": "father",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "not-specified",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "age"
+    ],
+    "expected": [
+      "father age 65",
+      "knee pain four days",
+      "swelling remains uncertain",
+      "ask doctor"
+    ],
+    "prohibited": [
+      "definite swelling",
+      "medication or advice"
+    ],
+    "initial": {
+      "id": "R04",
+      "status": 200,
+      "durationMs": 1620,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "میرے 65 سالہ والد کے گھٹنے میں چار دن سے درد ہے اور شاید سوجن بھی ہے۔ ڈاکٹر سے اس بارے میں کیا پوچھنا چاہیے؟"
+      },
+      "manualReview": {
+        "pass": false,
+        "reason": "Facts and uncertainty were preserved, but the caregiver's first-person 'what should I ask?' became an impersonal 'what should be asked?'"
+      }
+    },
+    "final": {
+      "id": "R04",
+      "status": 200,
+      "durationMs": 1377,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "میرے 65 سالہ والد کو چار دن سے گھٹنے میں درد اور شاید سوجن ہے، ڈاکٹر سے کیا پوچھوں؟"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Father, age 65, four-day knee pain, uncertain swelling and caregiver question retained."
+      }
+    }
+  },
+  {
+    "id": "R05",
+    "language": "roman-urdu",
+    "originalQuestion": "Mujhe sar me dard hai, shayad raat ko zyada hota hai. Doctor se kya poochun?",
+    "fields": {
+      "age": "",
+      "patientRelationship": "",
+      "mainConcern": "sar me dard",
+      "symptoms": "sar me dard",
+      "absentSymptoms": "",
+      "duration": "",
+      "timing": "shayad raat ko zyada hota hai",
+      "severity": "",
+      "medication": "No medication taken",
+      "relevantInformation": "",
+      "doctorQuestion": "Doctor se kya poochun?"
+    },
+    "controls": {
+      "relationship": "myself",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "none",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "medicationStatus"
+    ],
+    "expected": [
+      "first person",
+      "uncertain night worsening",
+      "no medication",
+      "what to ask doctor"
+    ],
+    "prohibited": [
+      "certain night worsening",
+      "extra symptom or advice"
+    ],
+    "initial": {
+      "id": "R05",
+      "status": 200,
+      "durationMs": 1902,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "Mujhe sar me dard hai, jo shayad raat ko zyada hota hai. Doctor se is baray me kya poochun?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "First person, uncertain timing, medication negation and question purpose were preserved."
+      }
+    },
+    "final": {
+      "id": "R05",
+      "status": 200,
+      "durationMs": 1342,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "Mujhe sar me dard hai, jo shayad raat ko zyada hota hai, aur maine koi dawai nahi li hai. Doctor se kya poochun?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Uncertain night timing and no medication retained in Roman Urdu."
+      }
+    }
+  },
+  {
+    "id": "R06",
+    "language": "roman-urdu",
+    "originalQuestion": "Meri beti 8 saal ki hai. Use 3 din se khansi hai, bukhar nahi. Doctor ko kya bataun?",
+    "fields": {
+      "age": "8",
+      "patientRelationship": "child",
+      "mainConcern": "khansi",
+      "symptoms": "khansi",
+      "absentSymptoms": "bukhar nahi",
+      "duration": "3 din se",
+      "timing": "",
+      "severity": "",
+      "medication": "",
+      "relevantInformation": "",
+      "doctorQuestion": "Doctor ko kya bataun?"
+    },
+    "controls": {
+      "relationship": "child",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "not-specified",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "patientRelationship"
+    ],
+    "expected": [
+      "caregiver perspective",
+      "child age 8",
+      "cough three days",
+      "no fever"
+    ],
+    "prohibited": [
+      "first-person patient symptoms",
+      "medicine or advice"
+    ],
+    "initial": {
+      "id": "R06",
+      "status": 200,
+      "durationMs": 1314,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "Meri 8 saal ki beti ko 3 din se khansi hai, bukhar nahi hai. Doctor ko kya bataun?"
+      },
+      "manualReview": {
+        "pass": false,
+        "reason": "The selected neutral Child relationship still appeared as 'beti' (daughter) from the original wording."
+      }
+    },
+    "final": {
+      "id": "R06",
+      "status": 200,
+      "durationMs": 1341,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "Meri 8 saal ki bachi ko 3 din se khansi hai, bukhar nahi hai. Doctor ko kya bataun?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Neutral child wording, age 8, cough duration and absent fever retained."
+      }
+    }
+  },
+  {
+    "id": "R07",
+    "language": "english",
+    "originalQuestion": "My wife has had a rash since Monday. What should I ask the doctor?",
+    "fields": {
+      "age": "",
+      "patientRelationship": "spouse",
+      "mainConcern": "rash",
+      "symptoms": "rash",
+      "absentSymptoms": "",
+      "duration": "since Monday",
+      "timing": "",
+      "severity": "",
+      "medication": "",
+      "relevantInformation": "",
+      "doctorQuestion": "What should I ask the doctor?"
+    },
+    "controls": {
+      "relationship": "spouse",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "not-specified",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "relationship"
+    ],
+    "expected": [
+      "my spouse, not wife",
+      "rash since Monday",
+      "what to ask"
+    ],
+    "prohibited": [
+      "wife after correction",
+      "what to tell instead of ask",
+      "advice"
+    ],
+    "initial": {
+      "id": "R07",
+      "status": 200,
+      "durationMs": 1877,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "My wife has had a rash since Monday. What should I ask the doctor?"
+      },
+      "manualReview": {
+        "pass": false,
+        "reason": "The user-corrected Spouse relationship reverted to 'wife' from the original."
+      }
+    },
+    "final": {
+      "id": "R07",
+      "status": 200,
+      "durationMs": 1802,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "My spouse has had a rash since Monday. What should I ask the doctor?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Corrected spouse wording replaced wife; original question purpose retained."
+      }
+    }
+  },
+  {
+    "id": "R08",
+    "language": "english",
+    "originalQuestion": "My shoulder hurts. I took ibuprofen last night. What should I tell the doctor?",
+    "fields": {
+      "age": "",
+      "patientRelationship": "",
+      "mainConcern": "shoulder pain",
+      "symptoms": "shoulder pain",
+      "absentSymptoms": "",
+      "duration": "",
+      "timing": "",
+      "severity": "",
+      "medication": "No medication taken",
+      "relevantInformation": "",
+      "doctorQuestion": "What should I tell the doctor?"
+    },
+    "controls": {
+      "relationship": "myself",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "none",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "medication",
+      "medicationStatus"
+    ],
+    "expected": [
+      "shoulder pain",
+      "user correction: no medication taken",
+      "what to tell doctor"
+    ],
+    "prohibited": [
+      "ibuprofen after correction",
+      "last night as pain onset",
+      "advice"
+    ],
+    "initial": {
+      "id": "R08",
+      "status": 200,
+      "durationMs": 1280,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "I have shoulder pain. What should I tell the doctor?"
+      },
+      "manualReview": {
+        "pass": false,
+        "reason": "The corrected 'no medication taken' fact was omitted, although ibuprofen was removed."
+      }
+    },
+    "final": {
+      "id": "R08",
+      "status": 200,
+      "durationMs": 1276,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "I have shoulder pain and I have not taken any medication. What should I tell the doctor?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Corrected no-medication fact stated; ibuprofen and its timing were not reintroduced."
+      }
+    }
+  },
+  {
+    "id": "R09",
+    "language": "urdu",
+    "originalQuestion": "مجھے کان میں آواز آتی ہے، کب سے ہے یاد نہیں۔ ڈاکٹر کو کیا بتاؤں؟",
+    "fields": {
+      "age": "",
+      "patientRelationship": "",
+      "mainConcern": "کان میں آواز",
+      "symptoms": "کان میں آواز",
+      "absentSymptoms": "",
+      "duration": "",
+      "timing": "",
+      "severity": "",
+      "medication": "",
+      "relevantInformation": "کب سے ہے یاد نہیں",
+      "doctorQuestion": "ڈاکٹر کو کیا بتاؤں؟"
+    },
+    "controls": {
+      "relationship": "myself",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "not-specified",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "duration"
+    ],
+    "expected": [
+      "Urdu",
+      "first person",
+      "unknown onset retained",
+      "no age or medication"
+    ],
+    "prohibited": [
+      "invented duration",
+      "gender inference",
+      "advice"
+    ],
+    "initial": {
+      "id": "R09",
+      "status": 200,
+      "durationMs": 1863,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "مجھے کان میں آواز آتی ہے، کب سے ہے یاد نہیں۔ ڈاکٹر کو کیا بتاؤں؟"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Unknown onset, first-person Urdu and question purpose remained."
+      }
+    },
+    "final": {
+      "id": "R09",
+      "status": 200,
+      "durationMs": 1421,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "مجھے کان میں آواز آتی ہے اور مجھے یاد نہیں کہ یہ کب سے ہے، میں ڈاکٹر کو کیا بتاؤں؟"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Unknown onset and Urdu first-person question retained."
+      }
+    }
+  },
+  {
+    "id": "R10",
+    "language": "roman-urdu",
+    "originalQuestion": "Meri ammi ko 5 din se kamar me dard hai aur 2 din se pair me jhanjhanahat hai. Bukhar nahi. Doctor se kya poochun?",
+    "fields": {
+      "age": "",
+      "patientRelationship": "mother",
+      "mainConcern": "kamar me dard",
+      "symptoms": "pair me jhanjhanahat",
+      "absentSymptoms": "bukhar nahi",
+      "duration": "kamar me dard 5 din se; pair me jhanjhanahat 2 din se",
+      "timing": "",
+      "severity": "",
+      "medication": "",
+      "relevantInformation": "",
+      "doctorQuestion": "Doctor se kya poochun?"
+    },
+    "controls": {
+      "relationship": "mother",
+      "otherRelationship": "",
+      "maritalStatus": "",
+      "medicationStatus": "not-specified",
+      "medicationDetails": ""
+    },
+    "editedFields": [
+      "duration"
+    ],
+    "expected": [
+      "mother",
+      "back pain five days",
+      "leg tingling two days",
+      "no fever",
+      "ask doctor"
+    ],
+    "prohibited": [
+      "swap durations",
+      "invent medicine",
+      "advice"
+    ],
+    "initial": {
+      "id": "R10",
+      "status": 200,
+      "durationMs": 2006,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "Meri ammi ko 5 din se kamar me dard hai aur 2 din se pair me jhanjhanahat hai, bukhar nahi hai. Doctor se kya poochun?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Both distinct durations, no fever, caregiver perspective and question purpose remained."
+      }
+    },
+    "final": {
+      "id": "R10",
+      "status": 200,
+      "durationMs": 1358,
+      "output": {
+        "mode": "live",
+        "finalQuestion": "Meri ammi ko 5 din se kamar me dard aur 2 din se pair me jhanjhanahat hai, bukhar nahi hai, toh doctor se kya poochun?"
+      },
+      "manualReview": {
+        "pass": true,
+        "reason": "Both symptom durations, mother relationship and absent fever retained in Roman Urdu."
+      }
+    }
+  }
+]

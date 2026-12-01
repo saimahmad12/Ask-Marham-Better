@@ -1,3 +1,43 @@
+# Ask Marham Better: project guidance
+
+## Purpose
+
+Build an unofficial healthcare communication prototype for an AI product development internship application. The intended future product will help people in Pakistan turn unstructured health questions in Roman Urdu, Urdu, or English into clear questions for doctors.
+
+## Current scope: pre-deployment evaluation
+
+- Next.js App Router, TypeScript, Tailwind CSS, and Lucide React.
+- Responsive landing page and a three-step, mobile-first question improvement demo at `/improve`.
+- Client-side question entry and editing for synthetic examples only. No diagnosis or treatment suggestions.
+- Explicit Demo mode retains four predefined responses, including the exact synthetic edited-headache regression input. Local Live AI mode uses a server-side Gemini route with Zod validation and the configured `GEMINI_MODEL`; never silently fall back to demo output.
+- Live requests require synthetic-data confirmation and a disclosure that Google Gemini processes the text. Keep credentials on the server only.
+- Keep `/experiment` separate from `/improve`: fixed synthetic, previously generated AI comparisons; blinded A/B order; role-specific questions; explicit in-memory responses and local-only export. No live AI call or automatic feedback collection on that route.
+- Edited Live AI previews use `/api/refine` only after an explicit Generate final question click. Confirmed edits, deletions, and clarification answers are authoritative. Demo edits use only the local fallback and never require a key.
+- Patient relationship is a constrained choice; marital status is separate. Medication status and details are separate. Preserve first-person wording for the patient describing themself.
+- Preserve negations, uncertainty, and missing information. Never invent symptoms, medication, or other patient facts.
+- Questions remain in React memory only. Do not add analytics, persistence, or localStorage.
+- No authentication, database, paid billing, or real patient data. No deployment has been performed.
+- Public production builds must keep live AI disabled server-side, with only the stored demo and experiment available. Local development may use the configured Gemini model and key. Do not change the model or key during readiness work.
+- Keep the 20-case original evaluation results and later regressions distinct. Treat JSON validity and HTTP 200 separately from factual accuracy. Document all failed or blocked tests.
+- Clearly identify the application as an unofficial prototype that is not affiliated with Marham.
+
+## Coding guidelines
+
+- Keep route files in `src/app` and put reusable UI in `src/components` when it becomes useful.
+- Prefer server components. Add `"use client"` only for actual browser interaction.
+- Keep TypeScript strict. Use semantic HTML, descriptive link text, keyboard-visible focus states, and responsive layouts.
+- Keep copy plain and medically cautious. The product helps prepare questions; clinicians provide medical advice.
+- Use synthetic examples in source, tests, and screenshots. Never commit patient information or API keys.
+- Do not log question text or API errors that may contain credentials. Keep the API route local-only, bounded by a timeout and basic rate limiting.
+- Validate both request and model output with Zod. Treat patient text as untrusted data in the Gemini prompt and preserve stated negation, uncertainty, numbers, medication, and relationship.
+- Keep experiment criteria distinct from observed results. Do not invent participant findings. Review stored AI output against original synthetic facts before using it in a comparison.
+- Store secrets only in local `.env.local`, never in source code or public environment variables. A public demo deployment needs no Gemini key.
+- Run `npm run lint`, `npx tsc --noEmit`, and `npm run build` before shipping changes.
+
+## Later phases
+
+Vercel deployment, participant testing, and production-grade privacy, safety review, and distributed rate limiting are later work. Do not enable unrestricted public live AI based on the current synthetic evaluation.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

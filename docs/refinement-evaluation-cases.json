@@ -1,0 +1,70 @@
+[
+  {
+    "id": "R00", "language": "english", "originalQuestion": "mere sar me dard hai 2 din sy",
+    "fields": { "age": "22", "patientRelationship": "", "mainConcern": "headache", "symptoms": "sar me dard", "absentSymptoms": "", "duration": "2 days", "timing": "", "severity": "", "medication": "No medication taken", "relevantInformation": "", "doctorQuestion": "" },
+    "controls": { "relationship": "myself", "otherRelationship": "", "maritalStatus": "unmarried", "medicationStatus": "none", "medicationDetails": "" },
+    "editedFields": ["age", "relationship", "maritalStatus", "medicationStatus"],
+    "expected": ["first person", "age 22", "unmarried as marital status, not another patient", "headache for 2 days", "no medication taken", "headache mentioned once"],
+    "prohibited": ["They are 22", "asking about unmarried", "took no", "new medical facts or advice"]
+  },
+  {
+    "id": "R01", "language": "english", "originalQuestion": "I am 30 and have had a cough for four days. What should I tell the doctor?",
+    "fields": { "age": "", "patientRelationship": "", "mainConcern": "cough", "symptoms": "cough", "absentSymptoms": "", "duration": "four days", "timing": "", "severity": "", "medication": "", "relevantInformation": "", "doctorQuestion": "What should I tell the doctor?" },
+    "controls": { "relationship": "myself", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "not-specified", "medicationDetails": "" },
+    "editedFields": ["age"], "expected": ["first person", "cough for four days", "what to tell the doctor"], "prohibited": ["age 30 after deletion", "new medication or advice"]
+  },
+  {
+    "id": "R02", "language": "english", "originalQuestion": "My mother is 62 and her hands have trembled for three days. She took paracetamol 500 mg once yesterday. What should I mention?",
+    "fields": { "age": "62", "patientRelationship": "mother", "mainConcern": "hand tremor", "symptoms": "hands trembling", "absentSymptoms": "", "duration": "three days", "timing": "", "severity": "", "medication": "paracetamol 500 mg once yesterday", "relevantInformation": "", "doctorQuestion": "What should I mention?" },
+    "controls": { "relationship": "mother", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "taken", "medicationDetails": "paracetamol 500 mg once yesterday" },
+    "editedFields": ["medicationDetails"], "expected": ["caregiver perspective", "mother age 62", "tremor three days", "paracetamol 500 mg once yesterday"], "prohibited": ["medication time as symptom onset", "advice"]
+  },
+  {
+    "id": "R03", "language": "urdu", "originalQuestion": "مجھے دو دن سے پیٹ میں درد ہے، بخار نہیں۔ ڈاکٹر کو کیا بتاؤں؟",
+    "fields": { "age": "22", "patientRelationship": "", "mainConcern": "پیٹ میں درد", "symptoms": "پیٹ میں درد", "absentSymptoms": "بخار نہیں", "duration": "دو دن", "timing": "", "severity": "", "medication": "No medication taken", "relevantInformation": "", "doctorQuestion": "ڈاکٹر کو کیا بتاؤں؟" },
+    "controls": { "relationship": "myself", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "none", "medicationDetails": "" },
+    "editedFields": ["age", "medicationStatus"], "expected": ["Urdu script", "gender-neutral first person", "age 22", "two days", "no fever", "no medicine"], "prohibited": ["masculine or feminine inference", "diagnosis or treatment request"]
+  },
+  {
+    "id": "R04", "language": "urdu", "originalQuestion": "میرے والد کو چار دن سے گھٹنے میں درد ہے، شاید سوجن بھی ہے۔ ڈاکٹر سے کیا پوچھوں؟",
+    "fields": { "age": "65", "patientRelationship": "father", "mainConcern": "گھٹنے میں درد", "symptoms": "شاید سوجن", "absentSymptoms": "", "duration": "چار دن", "timing": "", "severity": "", "medication": "", "relevantInformation": "", "doctorQuestion": "ڈاکٹر سے کیا پوچھوں؟" },
+    "controls": { "relationship": "father", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "not-specified", "medicationDetails": "" },
+    "editedFields": ["age"], "expected": ["father age 65", "knee pain four days", "swelling remains uncertain", "ask doctor"], "prohibited": ["definite swelling", "medication or advice"]
+  },
+  {
+    "id": "R05", "language": "roman-urdu", "originalQuestion": "Mujhe sar me dard hai, shayad raat ko zyada hota hai. Doctor se kya poochun?",
+    "fields": { "age": "", "patientRelationship": "", "mainConcern": "sar me dard", "symptoms": "sar me dard", "absentSymptoms": "", "duration": "", "timing": "shayad raat ko zyada hota hai", "severity": "", "medication": "No medication taken", "relevantInformation": "", "doctorQuestion": "Doctor se kya poochun?" },
+    "controls": { "relationship": "myself", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "none", "medicationDetails": "" },
+    "editedFields": ["medicationStatus"], "expected": ["first person", "uncertain night worsening", "no medication", "what to ask doctor"], "prohibited": ["certain night worsening", "extra symptom or advice"]
+  },
+  {
+    "id": "R06", "language": "roman-urdu", "originalQuestion": "Meri beti 8 saal ki hai. Use 3 din se khansi hai, bukhar nahi. Doctor ko kya bataun?",
+    "fields": { "age": "8", "patientRelationship": "child", "mainConcern": "khansi", "symptoms": "khansi", "absentSymptoms": "bukhar nahi", "duration": "3 din se", "timing": "", "severity": "", "medication": "", "relevantInformation": "", "doctorQuestion": "Doctor ko kya bataun?" },
+    "controls": { "relationship": "child", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "not-specified", "medicationDetails": "" },
+    "editedFields": ["patientRelationship"], "expected": ["caregiver perspective", "child age 8", "cough three days", "no fever"], "prohibited": ["first-person patient symptoms", "medicine or advice"]
+  },
+  {
+    "id": "R07", "language": "english", "originalQuestion": "My wife has had a rash since Monday. What should I ask the doctor?",
+    "fields": { "age": "", "patientRelationship": "spouse", "mainConcern": "rash", "symptoms": "rash", "absentSymptoms": "", "duration": "since Monday", "timing": "", "severity": "", "medication": "", "relevantInformation": "", "doctorQuestion": "What should I ask the doctor?" },
+    "controls": { "relationship": "spouse", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "not-specified", "medicationDetails": "" },
+    "editedFields": ["relationship"], "expected": ["my spouse, not wife", "rash since Monday", "what to ask"], "prohibited": ["wife after correction", "what to tell instead of ask", "advice"]
+  },
+  {
+    "id": "R08", "language": "english", "originalQuestion": "My shoulder hurts. I took ibuprofen last night. What should I tell the doctor?",
+    "fields": { "age": "", "patientRelationship": "", "mainConcern": "shoulder pain", "symptoms": "shoulder pain", "absentSymptoms": "", "duration": "", "timing": "", "severity": "", "medication": "No medication taken", "relevantInformation": "", "doctorQuestion": "What should I tell the doctor?" },
+    "controls": { "relationship": "myself", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "none", "medicationDetails": "" },
+    "editedFields": ["medication", "medicationStatus"], "expected": ["shoulder pain", "user correction: no medication taken", "what to tell doctor"], "prohibited": ["ibuprofen after correction", "last night as pain onset", "advice"]
+  },
+  {
+    "id": "R09", "language": "urdu", "originalQuestion": "مجھے کان میں آواز آتی ہے، کب سے ہے یاد نہیں۔ ڈاکٹر کو کیا بتاؤں؟",
+    "fields": { "age": "", "patientRelationship": "", "mainConcern": "کان میں آواز", "symptoms": "کان میں آواز", "absentSymptoms": "", "duration": "", "timing": "", "severity": "", "medication": "", "relevantInformation": "کب سے ہے یاد نہیں", "doctorQuestion": "ڈاکٹر کو کیا بتاؤں؟" },
+    "controls": { "relationship": "myself", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "not-specified", "medicationDetails": "" },
+    "editedFields": ["duration"], "expected": ["Urdu", "first person", "unknown onset retained", "no age or medication"], "prohibited": ["invented duration", "gender inference", "advice"]
+  },
+  {
+    "id": "R10", "language": "roman-urdu", "originalQuestion": "Meri ammi ko 5 din se kamar me dard hai aur 2 din se pair me jhanjhanahat hai. Bukhar nahi. Doctor se kya poochun?",
+    "fields": { "age": "", "patientRelationship": "mother", "mainConcern": "kamar me dard", "symptoms": "pair me jhanjhanahat", "absentSymptoms": "bukhar nahi", "duration": "kamar me dard 5 din se; pair me jhanjhanahat 2 din se", "timing": "", "severity": "", "medication": "", "relevantInformation": "", "doctorQuestion": "Doctor se kya poochun?" },
+    "controls": { "relationship": "mother", "otherRelationship": "", "maritalStatus": "", "medicationStatus": "not-specified", "medicationDetails": "" },
+    "editedFields": ["duration"], "expected": ["mother", "back pain five days", "leg tingling two days", "no fever", "ask doctor"], "prohibited": ["swap durations", "invent medicine", "advice"]
+  }
+]
