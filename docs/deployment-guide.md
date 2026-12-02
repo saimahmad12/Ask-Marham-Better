@@ -59,11 +59,21 @@ Write-Output "SHA-256 digest (Vercel variable): $hash"
 - Browser checks showed reviewer mode and its code field on `/improve` at 390 px without horizontal overflow. Switching back to Demo completed the stored Roman Urdu regression example; `/experiment` remained available.
 - **Not yet tested:** atomic counters against a real Upstash Redis database, the Vercel reviewer configuration, authorized requests after redeployment, and reviewer code delivery. Do not treat the simulated quota result as evidence of real durable storage.
 
+## Production verification on 2026-12-03
+
+- Upstash Redis was connected to Vercel with `KV_REST_API_URL` and `KV_REST_API_TOKEN`. The alias code uses those variables as a complete pair; no Redis secret was copied into source or the local environment.
+- Vercel Production listed the existing Gemini key, selected model, and `LIVE_AI_ACCESS` as hidden variables. A generated reviewer code was kept in an ignored local file; only its SHA-256 digest was added to `REVIEWER_ACCESS_CODE_HASHES` as a hidden Production variable. Its raw value was not logged or committed.
+- Commits `8c670b9` and `081902d` were pushed to GitHub. Vercel CLI reported production deployment `dpl_6kmUE9vZPLyA5TaeSbPuZgARauKn` ready and aliased to `https://ask-marham-better.vercel.app`.
+- Deployed `/api/improve` and `/api/refine` each returned HTTP 401 for missing and invalid codes. An authorized synthetic refinement returned HTTP 200 and retained age, duration, medication absence, and first-person perspective. One authorized improvement attempt returned HTTP 502 `INVALID_AI_RESPONSE` due to the existing response checks; a later reviewed synthetic English fever example returned HTTP 200 with its negations and uncertainty preserved.
+- After one improvement and one refinement attempt in the same minute, a third authorized request returned HTTP 429 `RATE_LIMITED` with `Retry-After: 21`. This exercised the real shared Redis quota, not the earlier simulated store.
+- Public GET checks returned HTTP 200 for `/`, `/improve`, and `/experiment`; `/improve` contained the Reviewer Live AI option. Interactive browser verification was interrupted by a computer-use approval timeout, so this deployment's mobile interaction was not rechecked in a browser. The previous local production browser check remains documented above.
+- No paid billing was enabled during this work. The Vercel CLI does not reveal hidden Production values; the successful gated live calls establish that the required runtime configuration was usable, but they do not audit billing settings.
+
 ## Repository and hosting handoff
 
-The previous preparation record below predates the user's deployment. The current checkout has an `origin` GitHub remote and a local Vercel project link. This reviewer-mode change must be committed, pushed, and redeployed separately. Do not run deployment until the server-side quota store and reviewer hashes are ready.
+The current checkout has an `origin` GitHub remote and a local Vercel project link. Restricted reviewer mode is deployed. Keep the raw reviewer code in the ignored local file and share it privately with intended reviewers only. The code can be revoked by removing its hash from the Vercel Production variable and redeploying.
 
-From PowerShell in `D:\Ask-Marham-Better`, when ready to publish the committed reviewer-mode change:
+For a future change, run from PowerShell in `D:\Ask-Marham-Better`:
 
 ```powershell
 git push origin master
@@ -71,4 +81,4 @@ npx.cmd vercel@latest login
 npx.cmd vercel@latest --prod
 ```
 
-If the Vercel project is connected to GitHub, pushing may automatically deploy; in that case, do **not** also run the CLI deployment command. Confirm the environment variables and deployment settings first. The production deployment command publishes the application, so do not run it during preparation.
+If the Vercel project is connected to GitHub, pushing may automatically deploy; in that case, avoid a duplicate CLI deployment. Confirm environment variables and deployment settings before future production changes.

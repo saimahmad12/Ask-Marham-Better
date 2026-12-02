@@ -27,7 +27,7 @@ See [experiment plan](docs/experiment-plan.md), [initial AI evaluation](docs/ai-
 - Local React state, a retained mock question service, and a server-side Gemini service
 - Zod request and response validation
 
-Live mode uses the Google Gen AI SDK and `gemini-3.5-flash-lite`. The site is deployed at [ask-marham-better.vercel.app](https://ask-marham-better.vercel.app); its currently deployed AI routes remain disabled until the restricted reviewer configuration is completed and redeployed. No paid billing was enabled as part of this work.
+Live mode uses the Google Gen AI SDK and `gemini-3.5-flash-lite`. The site is deployed at [ask-marham-better.vercel.app](https://ask-marham-better.vercel.app). Its Live AI routes require a reviewer code and share a durable Redis quota; Demo and Experiment remain public without a code. No paid billing was enabled as part of this work.
 
 ## Run locally
 
