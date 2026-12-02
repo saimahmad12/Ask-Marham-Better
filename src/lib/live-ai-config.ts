@@ -1,4 +1,5 @@
 import "server-only";
+import { redisRestConfig } from "./redis-rest-config";
 
 export type LiveAiAccess = "off" | "local" | "reviewer";
 
@@ -10,13 +11,7 @@ export function liveAiAccessMode(): LiveAiAccess {
   if (process.env.LIVE_AI_ACCESS === "reviewer") {
     const hashes = process.env.REVIEWER_ACCESS_CODE_HASHES?.split(",").map((value) => value.trim()) ?? [];
     if (!hashes.length || hashes.length > 20 || hashes.some((value) => !/^[a-f\d]{64}$/iu.test(value))) return "off";
-    if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) return "off";
-    try {
-      const endpoint = new URL(process.env.UPSTASH_REDIS_REST_URL);
-      if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password || endpoint.search || endpoint.hash) return "off";
-    } catch {
-      return "off";
-    }
+    if (!redisRestConfig()) return "off";
     return "reviewer";
   }
 

@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { redisRestConfig } from "./redis-rest-config";
 
 const quotaResponseSchema = z.object({ result: z.tuple([z.number(), z.number()]) });
 
@@ -24,16 +25,13 @@ return {1, 0}
 export type QuotaResult = { status: "allowed" } | { status: "limited"; retryAfter: number } | { status: "unavailable" };
 
 export async function checkDurableAiQuota(reviewerId: string): Promise<QuotaResult> {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token || !/^[a-f\d]{64}$/u.test(reviewerId)) return { status: "unavailable" };
+  const config = redisRestConfig();
+  if (!config || !/^[a-f\d]{64}$/u.test(reviewerId)) return { status: "unavailable" };
 
   try {
-    const endpoint = new URL(url);
-    if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password || endpoint.search || endpoint.hash) return { status: "unavailable" };
-    const response = await fetch(endpoint.toString(), {
+    const response = await fetch(config.url, {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${config.token}`, "Content-Type": "application/json" },
       body: JSON.stringify(["EVAL", QUOTA_SCRIPT, "3",
         `amb:{reviewer-ai}:minute:${reviewerId}`,
         `amb:{reviewer-ai}:day:${reviewerId}`,

@@ -42,7 +42,7 @@ Open [http://localhost:3000](http://localhost:3000), then visit [http://localhos
 
 For local Live AI mode, add `GEMINI_API_KEY` and `GEMINI_MODEL=gemini-3.5-flash-lite` to the root `.env.local` file. Keep the key server-side; never use a `NEXT_PUBLIC_` prefix. `npm run dev` binds to `127.0.0.1`. Set `LIVE_AI_ACCESS=off` to disable Live AI even in development. Production defaults to Demo only and needs no key. The Gemini key is never sent to the browser.
 
-Production reviewer mode requires `LIVE_AI_ACCESS=reviewer`, the selected Gemini model and API key, SHA-256 reviewer code hashes, and a shared Upstash Redis REST URL/token. The server checks the code on **both** AI routes and applies atomic shared limits of 2 requests per minute and 6 per 24 hours per code, plus 20 per 24 hours across all codes. Both improvement and refinement requests count. Missing or unavailable quota storage disables or rejects Live AI; Demo and Experiment still work. Access codes stay in page memory only and are sent to the application server for validation. See the [deployment guide](docs/deployment-guide.md) for setup and verification. Do not enter real patient data or enable paid billing.
+Production reviewer mode requires `LIVE_AI_ACCESS=reviewer`, the selected Gemini model and API key, SHA-256 reviewer code hashes, and a shared Redis REST URL/token. The server accepts either `UPSTASH_REDIS_REST_URL` with `UPSTASH_REDIS_REST_TOKEN` or Vercel's `KV_REST_API_URL` with `KV_REST_API_TOKEN`; it never mixes the pairs or uses the read-only token. The server checks the code on **both** AI routes and applies atomic shared limits of 2 requests per minute and 6 per 24 hours per code, plus 20 per 24 hours across all codes. Both improvement and refinement requests count. Missing or unavailable quota storage disables or rejects Live AI; Demo and Experiment still work. Access codes stay in page memory only and are sent to the application server for validation. See the [deployment guide](docs/deployment-guide.md) for setup and verification. Do not enter real patient data or enable paid billing.
 
 ## Checks
 
@@ -75,6 +75,7 @@ src/
     request-rate-limit.ts     Process-local development request limiter
     reviewer-access.ts        Server-side code hash verification
     durable-ai-rate-limit.ts  Shared, atomic production usage limits
+    redis-rest-config.ts      Upstash and Vercel KV REST aliases
     ai-access-guard.ts        Shared authorization for both AI routes
     response-safety.ts        Conservative checks for observed model failures
     live-ai-config.ts         Fail-closed local and reviewer AI gate
