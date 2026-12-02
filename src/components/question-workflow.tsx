@@ -20,10 +20,14 @@ import type {
 } from "@/lib/question-types";
 
 type Mode = "demo" | "live";
+type LiveAiAccess = "off" | "local" | "reviewer";
 
-export function QuestionWorkflow({ liveAiAvailable }: { liveAiAvailable: boolean }) {
+export function QuestionWorkflow({ liveAiAccess }: { liveAiAccess: LiveAiAccess }) {
+  const liveAiAvailable = liveAiAccess !== "off";
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [mode, setMode] = useState<Mode>("demo");
+  const [reviewerCode, setReviewerCode] = useState("");
+  const [reviewerError, setReviewerError] = useState("");
   const [language, setLanguage] = useState<QuestionLanguage>("english");
   const [question, setQuestion] = useState("");
   const [syntheticConfirmed, setSyntheticConfirmed] = useState(false);
@@ -54,6 +58,8 @@ export function QuestionWorkflow({ liveAiAvailable }: { liveAiAvailable: boolean
   function reset() {
     setStep(1);
     setMode("demo");
+    setReviewerCode("");
+    setReviewerError("");
     setLanguage("english");
     setQuestion("");
     setSyntheticConfirmed(false);
@@ -81,6 +87,7 @@ export function QuestionWorkflow({ liveAiAvailable }: { liveAiAvailable: boolean
 
   function clearMessages() {
     setError("");
+    setReviewerError("");
     setServiceError("");
     setDemoUnavailable("");
   }
@@ -98,7 +105,7 @@ export function QuestionWorkflow({ liveAiAvailable }: { liveAiAvailable: boolean
     try {
       const response = await fetch("/api/improve", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(liveAiAccess === "reviewer" ? { "X-Reviewer-Code": reviewerCode } : {}) },
         body: JSON.stringify({ question, preferredLanguage: language, syntheticDataConfirmed: true }),
         cache: "no-store",
         signal: controller.signal,
@@ -133,6 +140,10 @@ export function QuestionWorkflow({ liveAiAvailable }: { liveAiAvailable: boolean
     }
     if (mode === "live" && !syntheticConfirmed) {
       setError("Confirm that this question contains synthetic information before using Live AI.");
+      return;
+    }
+    if (mode === "live" && liveAiAccess === "reviewer" && !reviewerCode.trim()) {
+      setReviewerError("Enter your reviewer access code before using Live AI.");
       return;
     }
     clearMessages();
@@ -270,6 +281,7 @@ export function QuestionWorkflow({ liveAiAvailable }: { liveAiAvailable: boolean
     if (controls.relationship === "other" && isMaritalStatusValue(controls.otherRelationship)) { setRefineError("Use the separate Marital status field for unmarried or married; choose who the patient is above."); return; }
     if (controls.medicationStatus === "taken" && !controls.medicationDetails.trim()) { setRefineError("Add medication details or choose a different medication status."); return; }
     if (controls.medicationStatus === "taken" && isNoMedicationValue(controls.medicationDetails)) { setRefineError("Choose No medication taken instead of entering 'no' as medication details."); return; }
+    if (result.mode === "live" && liveAiAccess === "reviewer" && !reviewerCode.trim()) { setRefineError("Return to the first step and enter your reviewer access code."); return; }
     setRefining(true);
     setRefineError("");
     try {
@@ -282,7 +294,7 @@ export function QuestionWorkflow({ liveAiAvailable }: { liveAiAvailable: boolean
         const timeout = setTimeout(() => controller.abort(), 38_000);
         try {
           const response = await fetch("/api/refine", {
-            method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: controller.signal,
+            method: "POST", headers: { "Content-Type": "application/json", ...(liveAiAccess === "reviewer" ? { "X-Reviewer-Code": reviewerCode } : {}) }, cache: "no-store", signal: controller.signal,
             body: JSON.stringify({
               originalQuestion: question, confirmedInformation: { fields: confirmedFields(fields, controls), controls },
               editedFields, clarificationAnswers: result.clarifications.map((prompt) => ({
@@ -348,7 +360,7 @@ export function QuestionWorkflow({ liveAiAvailable }: { liveAiAvailable: boolean
           </label>
           {liveAiAvailable && <label className={`flex cursor-pointer gap-3 rounded-xl border p-4 ${mode === "live" ? "border-[#69b79e] bg-[#f0faf5]" : "border-[#d8e8e3]"}`}>
             <input type="radio" name="mode" value="live" checked={mode === "live"} disabled={loading} onChange={() => { setMode("live"); setSyntheticConfirmed(false); clearMessages(); }} className="mt-1 accent-[#087d72]" />
-            <span><strong className="block text-[#173e39]">Live AI mode</strong><span className="mt-1 block text-sm leading-6 text-[#58746a]">Sends synthetic text to Google Gemini for a structured response.</span></span>
+            <span><strong className="block text-[#173e39]">{liveAiAccess === "reviewer" ? "Reviewer Live AI" : "Live AI mode"}</strong><span className="mt-1 block text-sm leading-6 text-[#58746a]">Sends synthetic text to Google Gemini for a structured response.</span></span>
           </label>}
         </div>
         {!liveAiAvailable && <p className="mt-3 text-sm text-[#58746a]">Public demo: only predefined fictional responses are available. Live AI is disabled.</p>}
@@ -357,6 +369,15 @@ export function QuestionWorkflow({ liveAiAvailable }: { liveAiAvailable: boolean
       <div className="mt-5"><SafetyNotice live={mode === "live"} /></div>
 
       {step === 1 && <div className="mt-8 space-y-7">
+        {mode === "live" && liveAiAccess === "reviewer" && <div className="rounded-2xl border border-[#d8e8e3] bg-white p-5 sm:p-6">
+          <label htmlFor="reviewer-code" className="block text-sm font-semibold text-[#173e39]">Reviewer access code</label>
+          <input id="reviewer-code" type="password" autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={128} value={reviewerCode}
+            onChange={(event) => { setReviewerCode(event.target.value); setReviewerError(""); clearMessages(); }}
+            aria-invalid={Boolean(reviewerError)} aria-describedby={reviewerError ? "reviewer-code-error" : "reviewer-code-help"}
+            className="mt-2 min-h-12 w-full rounded-xl border border-[#bdd8ce] bg-white px-4 text-base text-[#173e39] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087d72]" />
+          <p id="reviewer-code-help" className="mt-2 text-sm leading-6 text-[#58746a]">Ask the experiment facilitator for a code. It is kept only in this page and sent to this server to check access.</p>
+          {reviewerError && <p id="reviewer-code-error" role="alert" className="mt-2 text-sm text-[#9b432b]">{reviewerError}</p>}
+        </div>}
         <QuestionInput value={question} language={language} error={error} disabled={loading}
           onChange={(value) => { setQuestion(value); setSyntheticConfirmed(false); clearMessages(); }}
           onLanguageChange={(value) => { setLanguage(value); clearMessages(); }}
